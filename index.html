@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Petualangan IPAS Kelas 4 MI — Kuis Pilihan Ganda</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-decor" aria-hidden="true">
+    <span class="blob blob-1"></span>
+    <span class="blob blob-2"></span>
+    <span class="blob blob-3"></span>
+    <span class="floating-icon fi-1">🌿</span>
+    <span class="floating-icon fi-2">🧲</span>
+    <span class="floating-icon fi-3">⚡</span>
+    <span class="floating-icon fi-4">🗺️</span>
+    <span class="floating-icon fi-5">💧</span>
+  </div>
+
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <!-- HEADER -->
+    <header class="topbar">
+      <button type="button" class="brand" id="btnHomeLogo" title="Kembali ke beranda">
+        <span class="brand-badge">MI</span>
+        <span class="brand-text">
+          <strong>Petualangan IPAS</strong>
+          <small>Kelas 4 Madrasah Ibtidaiyah</small>
+        </span>
+      </button>
+
+      <div class="topbar-actions">
+        <div class="highscore-pill" id="bestScorePill" title="Skor terbaik tersimpan">
+          <span>🏆</span>
+          <span id="bestScoreVal">0</span>
+        </div>
+        <button type="button" class="icon-btn" id="btnSound" aria-label="Matikan atau nyalakan suara" title="Suara">
+          🔊
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- ==================== LAYAR BERANDA ==================== -->
+      <section class="screen active" id="screenHome">
+        <div class="hero-card">
+          <div class="hero-copy">
+            <span class="eyebrow">Bismillah, siap belajar sambil bermain?</span>
+            <h1>Kuis Pilihan Ganda<br /><span>IPAS Kelas 4 MI</span></h1>
+            <p class="hero-desc">
+              Uji pengetahuanmu tentang tumbuhan, wujud zat, gaya, energi, peta daerah, dan keragaman budaya Indonesia dengan pembahasan yang mudah dipahami!
+            </p>
+            <div class="hero-stats">
+              <div class="stat-chip">📚 <strong>40</strong> Soal</div>
+              <div class="stat-chip">🗂️ <strong>6</strong> Bab</div>
+              <div class="stat-chip">💡 <strong>Hint</strong> & 50:50</div>
+            </div>
+          </div>
+
+          <div class="hero-art" aria-hidden="true">
+            <svg viewBox="0 0 260 220" class="mascot-svg">
+              <defs>
+                <linearGradient id="skyGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#dcfce7" />
+                  <stop offset="100%" stop-color="#e0f2fe" />
+                </linearGradient>
+                <linearGradient id="bookGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#10b981" />
+                  <stop offset="100%" stop-color="#059669" />
+                </linearGradient>
+              </defs>
+              <rect x="12" y="14" width="236" height="192" rx="34" fill="url(#skyGrad)" />
+              <circle cx="204" cy="54" r="22" fill="#fde047" />
+              <circle cx="204" cy="54" r="29" fill="#fde047" opacity="0.28" />
+              <!-- Awans -->
+              <path d="M40 62c0-9 7-16 16-16 4 0 8 1 11 4 3-7 10-12 18-12 11 0 20 9 20 20 0 1 0 2-1 3h2c7 0 12 5 12 11s-5 11-12 11H52c-7 0-12-5-12-11 0-4 2-8 5-10z" fill="#fff" opacity="0.92" />
+              <!-- Bukit -->
+              <path d="M12 154 Q85 112 162 156 T248 148 L248 172 Q248 206 214 206 L46 206 Q12 206 12 172 Z" fill="#86efac" />
+              <path d="M12 166 Q125 130 248 164 L248 172 Q248 206 214 206 L46 206 Q12 206 12 172 Z" fill="#4ade80" />
+              <!-- Buku terbuka -->
+              <g transform="translate(64,102)">
+                <rect x="0" y="10" width="132" height="68" rx="12" fill="url(#bookGrad)" />
+                <path d="M12 16 C36 6, 56 12, 66 20 L66 72 C52 62, 34 62, 12 68 Z" fill="#fff" />
+                <path d="M120 16 C96 6, 76 12, 66 20 L66 72 C80 62, 98 62, 120 68 Z" fill="#f8fafc" />
+                <rect x="24" y="28" width="28" height="4" rx="2" fill="#cbd5e1" />
+                <rect x="24" y="38" width="24" height="4" rx="2" fill="#cbd5e1" />
+                <rect x="24" y="48" width="30" height="4" rx="2" fill="#cbd5e1" />
+                <circle cx="93" cy="40" r="14" fill="#fef08a" />
+                <text x="93" y="45" text-anchor="middle" font-size="16" font-weight="700" fill="#ca8a04">?</text>
+              </g>
+              <!-- Tunas tumbuh -->
+              <g transform="translate(130, 102)">
+                <path d="M0 10 C0 -14, 0 -24, 0 -30" stroke="#15803d" stroke-width="5" stroke-linecap="round" fill="none" />
+                <path d="M0 -14 C-20 -18, -28 -36, -10 -40 C-2 -42, 0 -28, 0 -14 Z" fill="#22c55e" />
+                <path d="M0 -22 C20 -26, 28 -44, 10 -48 C2 -50, 0 -36, 0 -22 Z" fill="#16a34a" />
+              </g>
+              <!-- Bintang kecil -->
+              <text x="48" y="138" font-size="22">⭐</text>
+              <text x="200" y="130" font-size="18">✨</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Pengaturan permainan -->
+        <div class="setup-panel">
+          <div class="setup-row">
+            <div class="field-group">
+              <label for="playerName">Nama Pemain <span class="muted">(opsional)</span></label>
+              <input
+                type="text"
+                id="playerName"
+                maxlength="24"
+                placeholder="Contoh: Aisyah / Farhan"
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="field-group">
+              <label>Jumlah Soal</label>
+              <div class="seg-group" id="countGroup" role="group" aria-label="Pilih jumlah soal">
+                <button type="button" class="seg-btn active" data-count="10">10 Soal</button>
+                <button type="button" class="seg-btn" data-count="20">20 Soal</button>
+                <button type="button" class="seg-btn" data-count="all">Semua</button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label>Mode Main</label>
+              <div class="seg-group" id="modeGroup" role="group" aria-label="Pilih mode permainan">
+                <button type="button" class="seg-btn active" data-mode="santai">🌱 Santai</button>
+                <button type="button" class="seg-btn" data-mode="seru">⏱️ Seru</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="topic-section">
+            <div class="section-head">
+              <h2>Pilih Topik Bab IPAS</h2>
+              <span class="muted" id="modeNote">Mode Santai: tanpa batas waktu & nyawa</span>
+            </div>
+            <div class="topic-grid" id="topicGrid"></div>
+          </div>
+
+          <div class="start-bar">
+            <div class="selected-summary" id="selectedSummary">
+              Siap bermain <strong>Semua Bab</strong> • 10 soal
+            </div>
+            <button type="button" class="btn-primary btn-lg" id="btnStart">
+              <span>Mulai Bermain</span>
+              <span aria-hidden="true">🚀</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== LAYAR KUIS ==================== -->
+      <section class="screen" id="screenQuiz">
+        <div class="quiz-hud">
+          <div class="hud-left">
+            <button type="button" class="btn-ghost btn-sm" id="btnQuit" title="Kembali ke menu">
+              ← Menu
+            </button>
+            <div class="hud-progress-wrap">
+              <div class="hud-progress-label">
+                <span id="questionCounter">Soal 1 / 10</span>
+                <span id="topicBadge" class="topic-pill">Tumbuhan</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hud-right">
+            <div class="hud-chip" id="livesWrap" title="Sisa nyawa">
+              <span id="livesText">❤️❤️❤️</span>
+            </div>
+            <div class="hud-chip timer-chip" id="timerWrap" title="Sisa waktu">
+              <span>⏱️</span>
+              <strong id="timerText">25</strong>
+            </div>
+            <div class="hud-chip score-chip" title="Skor saat ini">
+              <span>⭐</span>
+              <strong id="scoreText">0</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="streak-banner" id="streakBanner" hidden>
+          🔥 Hebat! Jawaban benar <span id="streakCount">3</span>x beruntun!
+        </div>
+
+        <article class="question-card" id="questionCard">
+          <div class="q-top-meta">
+            <span class="q-number" id="qLabel">Pertanyaan #1</span>
+            <div class="lifelines">
+              <button type="button" class="lifeline-btn" id="btnFifty" title="Hapus 2 jawaban salah (1x)">
+                <span>50:50</span>
+                <small id="fiftyLeft">1</small>
+              </button>
+              <button type="button" class="lifeline-btn" id="btnHint" title="Lihat petunjuk soal (1x)">
+                <span>💡 Petunjuk</span>
+                <small id="hintLeft">1</small>
+              </button>
+            </div>
+          </div>
+
+          <h2 class="question-text" id="questionText">Memuat pertanyaan...</h2>
+
+          <div class="hint-box" id="hintBox" hidden>
+            <strong>💡 Petunjuk:</strong> <span id="hintContent"></span>
+          </div>
+
+          <div class="options-grid" id="optionsGrid"></div>
+
+          <div class="feedback-box" id="feedbackBox" hidden>
+            <div class="feedback-head">
+              <span class="feedback-icon" id="feedbackIcon">✅</span>
+              <div>
+                <strong id="feedbackTitle">Masya Allah, benar!</strong>
+                <p id="feedbackExplain"></p>
+              </div>
+            </div>
+            <button type="button" class="btn-primary" id="btnNext">
+              Soal Berikutnya →
+            </button>
+          </div>
+        </article>
+
+        <p class="keyboard-tip">
+          Tips: Tekan tombol <kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd> <kbd>D</kbd> untuk memilih jawaban, dan <kbd>Enter</kbd> untuk lanjut.
+        </p>
+      </section>
+
+      <!-- ==================== LAYAR HASIL ==================== -->
+      <section class="screen" id="screenResult">
+        <div class="result-card">
+          <div class="result-stars" id="resultStars" aria-label="Bintang nilai">⭐⭐⭐</div>
+          <span class="predicate-badge" id="predicateBadge">Mumtaz!</span>
+          <h1 id="resultTitle">Alhamdulillah, selesai!</h1>
+          <p class="result-subtitle" id="resultSubtitle">Luar biasa, kamu berhasil menyelesaikan kuis IPAS Kelas 4 MI.</p>
+
+          <div class="new-record" id="newRecordBadge" hidden>
+            🎉 Rekor Skor Tertinggi Baru!
+          </div>
+
+          <div class="result-stats">
+            <div class="result-stat">
+              <small>Skor Total</small>
+              <strong id="resScore">0</strong>
+            </div>
+            <div class="result-stat">
+              <small>Benar</small>
+              <strong id="resCorrect">0 / 10</strong>
+            </div>
+            <div class="result-stat">
+              <small>Akurasi</small>
+              <strong id="resAccuracy">0%</strong>
+            </div>
+            <div class="result-stat">
+              <small>Streak Terbaik</small>
+              <strong id="resStreak">0</strong>
+            </div>
+          </div>
+
+          <div class="result-actions">
+            <button type="button" class="btn-primary btn-lg" id="btnPlayAgain">
+              🔄 Main Lagi
+            </button>
+            <button type="button" class="btn-secondary btn-lg" id="btnBackHome">
+              🏠 Pilih Topik Lain
+            </button>
+            <button type="button" class="btn-ghost btn-lg" id="btnShareResult">
+              📋 Salin Hasil
+            </button>
+          </div>
+        </div>
+
+        <div class="review-panel">
+          <div class="section-head">
+            <h2>Pembahasan Jawaban</h2>
+            <span class="muted" id="reviewCount">10 soal</span>
+          </div>
+          <div class="review-list" id="reviewList"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Dibuat untuk belajar IPAS Kelas 4 Madrasah Ibtidaiyah (MI) • Kurikulum Merdeka</p>
+    </footer>
+  </div>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
